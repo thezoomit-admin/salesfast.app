@@ -24,7 +24,7 @@ npx expo start
 
 | Environment | `EXPO_PUBLIC_API_URL` |
 |---|---|
-| Expo Go / emulator / web | `http://localhost:6001/api` (default in `.env`) |
+| Expo Go / emulator / web | `http://localhost:6201/api` (default in `.env`) |
 | Production | `https://api.example.com/api` |
 
 In Expo Go, any localhost or private-LAN URL is rewritten to the IP Metro is

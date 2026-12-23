@@ -4,9 +4,9 @@ import { Platform } from 'react-native';
 const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
 
 /** Android emulator → host machine loopback. */
-const ANDROID_EMULATOR_API = 'http://10.0.2.2:6001/api';
+const ANDROID_EMULATOR_API = 'http://10.0.2.2:6201/api';
 /** Same-machine browser / iOS simulator. */
-const LOCALHOST_API = 'http://localhost:6001/api';
+const LOCALHOST_API = 'http://localhost:6201/api';
 
 /**
  * Expo Go on a physical phone: Metro host is the PC LAN IP (e.g. 192.168.0.163:8081).
@@ -56,11 +56,11 @@ function defaultApiUrl() {
   if (Platform.OS === 'android') {
     // Physical device via Expo Go → LAN; emulator → 10.0.2.2
     const lan = lanHostFromExpo();
-    if (lan) return `http://${lan}:6001/api`;
+    if (lan) return `http://${lan}:6201/api`;
     return ANDROID_EMULATOR_API;
   }
   const lan = lanHostFromExpo();
-  if (lan) return `http://${lan}:6001/api`;
+  if (lan) return `http://${lan}:6201/api`;
   return LOCALHOST_API;
 }
 
