@@ -46,6 +46,14 @@ config.cacheStores = [];
 
 // Keep watcher scoped to this app only.
 config.watchFolders = [projectRoot];
+
+// Local Expo module. Hoisted installs can leave node_modules/android-call-log
+// empty or stale; always resolve the live package under modules/.
+config.resolver.extraNodeModules = {
+  ...(config.resolver.extraNodeModules || {}),
+  'android-call-log': path.join(projectRoot, 'modules', 'android-call-log'),
+};
+
 config.resolver.blockList = [
   /.*[/\\]\.git[/\\].*/,
   /.*[/\\]android[/\\]build[/\\].*/,
