@@ -90,12 +90,28 @@ export type BuyerPersonaProfile = {
 export type LeadListItem = {
   id: number;
   buyerPersona?: {
+    id?: number;
     fullName?: string | null;
     phone?: string | null;
     email?: string | null;
     whatsapp?: string | null;
     address?: string | null;
     profile?: BuyerPersonaProfile | null;
+    alternatePhone?: string | null;
+    gender?: string | null;
+    dateOfBirth?: string | null;
+    marriageDate?: string | null;
+    street?: string | null;
+    area?: string | null;
+    city?: string | null;
+    postalCode?: string | null;
+    country?: string | null;
+    facebook?: string | null;
+    linkedin?: string | null;
+    twitter?: string | null;
+    jobTitle?: string | null;
+    companyName?: string | null;
+    profilePicture?: string | null;
   } | null;
   leadStatus?: LeadStatus | null;
   leadSource?: { id: number; name: string } | null;
@@ -103,8 +119,8 @@ export type LeadListItem = {
   assignedToName?: string | null;
   /** Lead temperature (COLD / WARM / HOT). */
   temperature?: LeadTemperature | null;
-  /** @deprecated Use temperature */
-  priority?: LeadTemperature | null;
+  /** Stored temperature: HIGH / MEDIUM / LOW (older payloads: HOT / WARM / COLD). */
+  priority?: LeadTemperature | 'HIGH' | 'MEDIUM' | 'LOW' | null;
   nextFollowupDate?: string | null;
   lastContactDate?: string | null;
   updatedAt?: string;
@@ -118,9 +134,15 @@ export type LeadNote = {
   id: number;
   note: string;
   createdAt: string;
+  addedBy?: string | null;
   addedByName?: string | null;
+  isPrivate?: boolean | null;
+  editedAt?: string | null;
+  editedByName?: string | null;
+  channelId?: number | null;
   channel?: { id: number; name: string } | null;
   followupDate?: string | null;
+  tags?: Array<{ id: number; name: string; color?: string | null }> | null;
 };
 
 export type LeadPropertyInterest = {
@@ -194,6 +216,74 @@ export type LeadDetail = LeadListItem & {
     remindAt?: string | null;
   } | null;
   version?: number;
+  stageRating?: string | null;
+  temperatureManual?: boolean | null;
+  stageOption?: string | null;
+  convertedToContactAt?: string | null;
+  activityNoteRequired?: boolean | null;
+  coldCallMissingNote?: boolean | null;
+  canReassign?: boolean | null;
+  crmService?: { id: string | number; name?: string | null } | null;
+  groupLinks?: Array<{ group: { id: number; name: string; color?: string | null } }>;
+  tagLinks?: Array<{ tag: { id: number; name: string; color?: string | null } }>;
+  coManagers?: Array<{ userId: string; userName?: string | null }>;
+  documents?: Array<{
+    id: number;
+    name: string;
+    url: string;
+    createdAt?: string;
+    addedByName?: string | null;
+  }>;
+  interestedProjects?: Array<{
+    id: string;
+    code?: string | null;
+    name: string;
+    type?: string | null;
+    status?: string | null;
+    address?: string | null;
+    logo?: string | null;
+    available?: number | null;
+    availableLabel?: string | null;
+    deleted?: boolean;
+    linkId?: number;
+    addedAt?: string;
+  }>;
+  stageTags?: Array<{
+    stage: string;
+    reasons: string[];
+    at: string;
+    by: string | null;
+    historyId: number;
+  }>;
+  contactChanges?: Array<{
+    id: string;
+    changedAt: string;
+    changedByName?: string | null;
+    changes?: Array<{ field: 'phone' | 'whatsapp'; from: string; to: string | null }>;
+    reason?: string | null;
+  }>;
+  followUpChanges?: Array<{
+    id: string;
+    action: 'RESCHEDULE' | 'CANCEL' | 'DELETE';
+    at: string;
+    byName?: string | null;
+    kind?: string | null;
+    fromDueAt?: string | null;
+    fromDateOnly?: boolean;
+    toDueAt?: string | null;
+    toDateOnly?: boolean;
+    reason?: string | null;
+    dueAt?: string | null;
+    dueIsDateOnly?: boolean;
+  }>;
+  timeline?: Array<{
+    id: string;
+    kind: string;
+    at: string;
+    byName?: string | null;
+    title: string;
+    detail?: string | null;
+  }>;
 };
 
 export type LeadStatusHistoryEntry = {
@@ -205,6 +295,8 @@ export type LeadStatusHistoryEntry = {
   changedByName?: string | null;
   changedAt: string;
   note?: string | null;
+  attachments?: unknown;
+  stageReasonLinks?: Array<{ name: string; stageReason?: { name: string } | null }>;
 };
 
 export type LeadViewEntry = {

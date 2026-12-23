@@ -96,6 +96,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-document-picker',
     [
+      'expo-image-picker',
+      {
+        photosPermission: 'Allow Salesfast to attach photos and videos to chats.',
+        cameraPermission: 'Allow Salesfast to take photos and videos for chats.',
+        microphonePermission: 'Allow Salesfast to record voice notes for leads.',
+      },
+    ],
+    [
       'expo-splash-screen',
       {
         image: './assets/images/favicon.png',

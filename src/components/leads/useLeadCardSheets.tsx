@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { LeadHistorySheet } from '@/components/home/LeadHistorySheet';
 import { PriorityPickerSheet } from '@/components/home/PriorityPickerSheet';
 import { useLeadPriorityMutation } from '@/features/leads/useLeadPriorityMutation';
+import { normalizeLeadTemperature } from '@/features/leads/leadPriority';
 import type { LeadListItem, LeadPriority } from '@/types/api';
 
 type Target = {
@@ -15,7 +16,7 @@ function toTarget(lead: LeadListItem): Target {
   return {
     leadId: lead.id,
     leadName: lead.buyerPersona?.fullName || 'Lead',
-    priority: lead.temperature ?? lead.priority ?? null,
+    priority: normalizeLeadTemperature(lead.temperature ?? lead.priority),
   };
 }
 

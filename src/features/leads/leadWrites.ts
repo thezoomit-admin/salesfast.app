@@ -40,6 +40,11 @@ export type AddNoteVars = LeadWrite & {
   followupAt?: string;
   followupDate?: string;
   followupType?: string;
+  isPrivate?: boolean;
+  keepFollowUps?: boolean;
+  tagIds?: number[];
+  reminderMinutes?: number;
+  purpose?: string | null;
 };
 
 export type UpdateStatusVars = LeadWrite & {
@@ -117,6 +122,7 @@ function refreshAfterWrite(client: QueryClient, leadId: number, writeCount: numb
   // overwritten again; the last one refreshes.
   if (writeCount > 0) return;
   void client.invalidateQueries({ queryKey: ['lead', leadId] });
+  void client.invalidateQueries({ queryKey: ['lead-followups', leadId] });
   void client.invalidateQueries({ queryKey: ['leads'] });
   void client.invalidateQueries({ queryKey: ['mobile-dashboard'] });
   void client.invalidateQueries({ queryKey: ['my-follow-ups'] });
@@ -155,6 +161,11 @@ export function installLeadWriteDefaults(client: QueryClient) {
             followupAt: vars.followupAt,
             followupDate: vars.followupDate,
             followupType: vars.followupType,
+            isPrivate: vars.isPrivate,
+            keepFollowUps: vars.keepFollowUps,
+            tagIds: vars.tagIds,
+            reminderMinutes: vars.reminderMinutes,
+            purpose: vars.purpose,
           },
           { accountId: vars.accountId, idempotencyKey: vars.clientId }
         )

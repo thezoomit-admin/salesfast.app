@@ -1,4 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react-native';
+import { useQuery } from '@tanstack/react-query';
 import { useRouter, type Href } from 'expo-router';
 import { memo, useMemo, useState, type ComponentType } from 'react';
 import {
@@ -20,6 +21,8 @@ import {
 import { ArrowDown01Icon } from '@/components/icons/hugeicons';
 import { useAuth } from '@/features/auth/AuthContext';
 import { canViewAllLeads } from '@/features/auth/leadAccess';
+import { messagesApi } from '@/features/messages/messagesApi';
+import { canViewInbox } from '@/features/messages/model';
 import { requestTabIntent, type TabIntent } from '@/lib/tabIntent';
 import { spacing, typography, useTheme, type ThemeColors } from '@/theme';
 
@@ -55,6 +58,7 @@ const BASE_TILES: Tile[] = [
   { key: 'follow-ups', label: 'Follow-ups', href: '/(tabs)/follow-ups' },
   { key: 'tasks', label: 'My Tasks', href: '/tasks' },
   { key: 'calls', label: 'Calls', href: '/(tabs)/calls' },
+  { key: 'messages', label: 'Messages', href: '/messages' },
   {
     key: 'search',
     label: 'Search',
@@ -96,10 +100,11 @@ const ALL_LEADS_TILE: Tile = {
   href: '/(tabs)/leads',
 };
 
-function buildTiles(showAllLeads: boolean): Tile[] {
-  if (!showAllLeads) return BASE_TILES;
+function buildTiles(showAllLeads: boolean, showMessages: boolean): Tile[] {
+  const base = showMessages ? BASE_TILES : BASE_TILES.filter((tile) => tile.key !== 'messages');
+  if (!showAllLeads) return base;
   // Sit All Leads right beside My Leads.
-  return [BASE_TILES[0], ALL_LEADS_TILE, ...BASE_TILES.slice(1)];
+  return [base[0], ALL_LEADS_TILE, ...base.slice(1)];
 }
 
 /**
@@ -131,6 +136,16 @@ function TileGrid({
   const isDark = resolved === 'dark';
   const tintMode = isDark ? 'dark' : 'light';
   const router = useRouter();
+  const wantsMessages = tiles.some((tile) => tile.key === 'messages');
+  const inbox = useQuery({
+    queryKey: ['inbox', 'unread-badge'],
+    queryFn: () => messagesApi.unreadCount(),
+    enabled: wantsMessages,
+    retry: false,
+    staleTime: 30_000,
+    refetchInterval: 60_000,
+  });
+  const unreadMessages = inbox.data ?? 0;
 
   return (
     <View style={styles.grid}>
@@ -155,6 +170,26 @@ function TileGrid({
               ]}
             >
               <Icon size={iconSize} />
+              {tile.key === 'messages' && unreadMessages > 0 ? (
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: -4,
+                    right: -4,
+                    minWidth: 18,
+                    height: 18,
+                    borderRadius: 9,
+                    paddingHorizontal: 4,
+                    backgroundColor: '#12B76A',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Text style={{ color: '#fff', fontSize: 10, fontWeight: '700' }}>
+                    {unreadMessages > 99 ? '99+' : unreadMessages}
+                  </Text>
+                </View>
+              ) : null}
             </View>
             <Text
               style={[styles.label, !isDark && styles.labelInk]}
@@ -174,7 +209,8 @@ function HomeQuickActionsBase() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { user } = useAuth();
   const showAllLeads = canViewAllLeads(user);
-  const tiles = useMemo(() => buildTiles(showAllLeads), [showAllLeads]);
+  const showMessages = canViewInbox(user);
+  const tiles = useMemo(() => buildTiles(showAllLeads, showMessages), [showAllLeads, showMessages]);
   const mainTiles = tiles.slice(0, COLLAPSED_COUNT);
   const extraTiles = tiles.slice(COLLAPSED_COUNT);
   const bleed = sideBleed(useWindowDimensions().width);

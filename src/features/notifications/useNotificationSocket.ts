@@ -56,11 +56,16 @@ export function useNotificationSocket(userId: string | null) {
         authDelay = 2_000;
         // Anything missed while disconnected: the server is the source of truth.
         refresh();
+        void queryClient.invalidateQueries({ queryKey: ['inbox'] });
       });
       socket.on('notification:new', refresh);
       socket.on('notification:read', refresh);
       socket.on('notification:read-all', refresh);
       socket.on('notification:updated', refresh);
+      const refreshInbox = () =>
+        void queryClient.invalidateQueries({ queryKey: ['inbox'] });
+      socket.on('inbox:message', refreshInbox);
+      socket.on('inbox:status', refreshInbox);
 
       socket.on('connect_error', (err: Error) => {
         if (err.message !== 'Unauthorized') return; // network: auto-retries

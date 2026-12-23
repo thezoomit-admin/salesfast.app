@@ -16,7 +16,8 @@ export function OfflineBanner() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   const online = useSyncExternalStore(
     onlineManager.subscribe.bind(onlineManager),
-    () => onlineManager.isOnline()
+    () => onlineManager.isOnline(),
+    () => true
   );
   const insets = useSafeAreaInsets();
   const waiting = usePendingWriteCount(useAuth().user?.id);

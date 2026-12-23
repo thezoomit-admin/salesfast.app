@@ -180,6 +180,7 @@ function NotificationEmpty({
 function routeFor(item: AppNotification): Href | null {
   const url = item.mobileUrl;
   if (url && /^\/leads\/\d+$/.test(url)) return url as Href;
+  if (url && (url === '/messages' || /^\/messages\/[A-Za-z0-9_-]{1,80}$/.test(url))) return url as Href;
   return null;
 }
 

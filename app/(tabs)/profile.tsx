@@ -19,6 +19,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { APP_NAME, APP_VERSION } from '@/constants/config';
 import { useAuth } from '@/features/auth/AuthContext';
+import { canViewInbox } from '@/features/messages/model';
 import type { SavedMobileAccount } from '@/features/auth/savedAccounts';
 import { useCallLeadPromptStatus } from '@/features/call-tracking/callLeadPrompt';
 import { useWhatsAppCallStatus } from '@/features/call-tracking/whatsAppCalls';
@@ -394,6 +395,16 @@ function ProfileScreen() {
             icon: 'notifications-outline',
             href: '/settings/notifications',
           },
+          ...(canViewInbox(user)
+            ? [
+                {
+                  key: 'messages',
+                  label: 'Messages',
+                  icon: 'logo-whatsapp' as const,
+                  href: '/messages' as const,
+                },
+              ]
+            : []),
           {
             key: 'activities',
             label: 'Activities',
@@ -501,6 +512,7 @@ function ProfileScreen() {
       },
     ],
     [
+      user,
       callSync.label,
       callLeads.available,
       callLeadsLabel,

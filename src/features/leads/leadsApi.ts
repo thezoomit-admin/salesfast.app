@@ -203,6 +203,11 @@ export async function addLeadNote(
     /** Mark the open follow-up done with this note, whatever the channel. */
     completeFollowup?: boolean;
     outcome?: FollowUpOutcome;
+    isPrivate?: boolean;
+    /** Keep the lead's other open follow-ups (new Lead Details Add Notes). */
+    keepFollowUps?: boolean;
+    tagIds?: number[];
+    purpose?: string | null;
   },
   options: WriteOptions & {
     /** Same key on every retry → the server creates the note only once. */

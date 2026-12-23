@@ -42,6 +42,7 @@ if (Platform.OS !== 'web') {
 function safeRoute(url: unknown): Href | null {
   if (typeof url !== 'string') return null;
   if (/^\/leads\/\d+$/.test(url)) return url as Href;
+  if (url === '/messages' || /^\/messages\/[A-Za-z0-9_-]{1,80}$/.test(url)) return url as Href;
   if (url === '/notifications') return '/notifications';
   return null;
 }
@@ -51,7 +52,6 @@ export function NotificationsBootstrap() {
   const userId = user?.id ?? null;
   const router = useRouter();
   const queryClient = useQueryClient();
-  const handledResponse = useRef<string | null>(null);
   const pushOk = isPushSupported();
 
   // Real-time inbox while the app is open.
@@ -109,6 +109,19 @@ export function NotificationsBootstrap() {
   }, [userId, queryClient]);
 
   // Tap on a notification (covers cold start too) → open its screen.
+  return Platform.OS === 'web' ? null : <LastNotificationResponse userId={userId} router={router} queryClient={queryClient} />;
+}
+
+function LastNotificationResponse({
+  userId,
+  router,
+  queryClient,
+}: {
+  userId: string | null;
+  router: ReturnType<typeof useRouter>;
+  queryClient: ReturnType<typeof useQueryClient>;
+}) {
+  const handledResponse = useRef<string | null>(null);
   const lastResponse = Notifications.useLastNotificationResponse();
   useEffect(() => {
     if (!lastResponse || Platform.OS === 'web') return;

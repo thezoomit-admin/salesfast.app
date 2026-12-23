@@ -101,6 +101,10 @@ function ThemedStack() {
           options={{ animation: 'slide_from_right' }}
         />
         <Stack.Screen
+          name="messages"
+          options={{ animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
           name="activities"
           options={{ animation: 'slide_from_right' }}
         />

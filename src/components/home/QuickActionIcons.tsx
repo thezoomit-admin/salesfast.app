@@ -310,6 +310,19 @@ export const QuickActionIcons = {
       />
     </>,
   ),
+  messages: makeIcon(
+    <>
+      <Defs>{gradient('messages', '#25D366', '#128C7E')}</Defs>
+      <Path
+        d="M24 6c-10.5 0-19 7.4-19 16.5 0 4.6 2.3 8.8 6 11.7L9 42l8.4-4.2c2.1.6 4.3.9 6.6.9 10.5 0 19-7.4 19-16.5S34.5 6 24 6z"
+        fill="url(#messages)"
+      />
+      <Path
+        d="M17.2 15.8c.5-1.1 1-1.1 1.6-1.1h1.3c.4 0 1 .1 1.5 1.2l1.6 3.8c.2.4.3.9 0 1.4l-1.1 1.3c-.3.3-.6.7-.3 1.3.4.6 1.6 2.6 3.4 4.2 2.3 2.1 4.3 2.7 4.9 3 .6.3 1 .2 1.3-.2l1.8-2.1c.4-.5.8-.4 1.3-.2l3.6 1.7c.6.3 1 .4 1.1.7.1.3.1 1.6-.4 3.1-.5 1.5-2.8 2.9-3.9 3-1 .1-2.2.2-7.1-1.8-6-2.5-9.8-8.5-10.1-8.9-.3-.4-2.4-3.2-2.4-6.1 0-2.9 1.5-4.3 2-4.9z"
+        fill="#fff"
+      />
+    </>,
+  ),
   inbox: makeIcon(envelope('inbox', '#1E90FF', '#0A78F5')),
   'call-sync': makeIcon(
     <>
@@ -418,6 +431,7 @@ export const QuickActionTints: Record<
   calls: { light: '#DFF7E7', dark: '#01B86133' },
   search: { light: blue.skySoft, dark: '#0B8FE033' },
   activities: { light: '#E7E4FD', dark: '#6766DE33' },
+  messages: { light: '#DCF8E6', dark: '#25D36633' },
   inbox: { light: '#DDEEFE', dark: '#1E90FF33' },
   'call-sync': { light: '#DAF6F9', dark: '#27B4C233' },
   overdue: { light: '#FDE6E4', dark: '#E8352E33' },
