@@ -49,6 +49,17 @@ export const inboxListQuery = (params: InboxListParams) =>
 
 export const messagesApi = {
   meta: () => get<InboxMeta>('/inbox/meta'),
+  /** False when this server does not mount the inbox (module off or an older backend). */
+  available: async () => {
+    try {
+      await get<InboxMeta>('/inbox/meta');
+      return true;
+    } catch (e) {
+      const status = (e as { response?: { status?: number } })?.response?.status;
+      if (status === 404) return false;
+      return true;
+    }
+  },
   unreadCount: async () => {
     try {
       const count = await get<{ chats?: number }>('/inbox/unread-count', { channel: 'whatsapp' });

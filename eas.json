@@ -34,7 +34,7 @@
       },
       "env": {
         "ORG_GRADLE_PROJECT_reactNativeArchitectures": "arm64-v8a",
-        "EXPO_PUBLIC_API_URL": "https://salesfastapi.thezoomit.com/api"
+        "EXPO_PUBLIC_API_URL": "https://zoompropertyapi.salesfastcrm.com/api"
       }
     },
     "production": {
@@ -44,7 +44,7 @@
       },
       "env": {
         "ORG_GRADLE_PROJECT_reactNativeArchitectures": "armeabi-v7a,arm64-v8a",
-        "EXPO_PUBLIC_API_URL": "https://salesfastapi.thezoomit.com/api"
+        "EXPO_PUBLIC_API_URL": "https://zoompropertyapi.salesfastcrm.com/api"
       }
     }
   },

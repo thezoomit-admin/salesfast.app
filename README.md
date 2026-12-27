@@ -66,6 +66,6 @@ pnpm deploy:prod      # production AAB → prod API
 ```
 
 `scripts/deploy-mobile.mjs` checks that the profile's `EXPO_PUBLIC_API_URL` in `eas.json` points at the right
-environment (prod profiles → `salesfastapi.thezoomit.com`, others → `salesfastapi-dev.thezoomit.com`), runs
+environment (prod profiles → `zoompropertyapi.salesfastcrm.com`, others → `salesfastapi-dev.thezoomit.com`), runs
 `tsc --noEmit`, then starts `eas build`. Extra flags are passed through to `eas build`, e.g.
 `pnpm deploy:preview --no-wait`; add `--skip-typecheck` to skip the typecheck.

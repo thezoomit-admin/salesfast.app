@@ -58,7 +58,9 @@ async function audioSource(messageId: string, index: number, attachment: InboxAt
     return { uri: URL.createObjectURL(blob), headers: undefined as Record<string, string> | undefined, revoke: true };
   }
   try {
-    const dest = new File(Paths.cache, `inbox-audio-${messageId}-${index}`);
+    const mime = String(attachment.mime || '').toLowerCase();
+    const ext = mime.includes('mpeg') || mime.includes('mp3') ? 'mp3' : mime.includes('mp4') || mime.includes('m4a') || mime.includes('aac') ? 'm4a' : mime.includes('wav') ? 'wav' : 'ogg';
+    const dest = new File(Paths.cache, `inbox-audio-${messageId}-${index}.${ext}`);
     const file = await File.downloadFileAsync(endpoint, dest, { headers, idempotent: true });
     return { uri: file.uri, headers: undefined as Record<string, string> | undefined, revoke: false };
   } catch {

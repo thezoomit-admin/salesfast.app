@@ -8,6 +8,7 @@ import { Linking, Pressable, Text, TextInput, View } from 'react-native';
 import { getErrorMessage } from '@/api/client';
 import { FollowupDateTimeField } from '@/components/leads/FollowupDateTimeField';
 import { pickFromLibrary } from '@/features/messages/ChatMedia';
+import { messagesApi } from '@/features/messages/messagesApi';
 import { formatPhoneDisplay, openWhatsApp } from '@/utils/phone';
 
 import { leadDetailApi, newKey, type LeadChatRow, type LeadEmailRow } from './api';
@@ -308,6 +309,12 @@ export function MessagePanel({
     [...rows].reverse().find((r) => r.conversationId)?.conversationId ||
     (wa ? session.data?.conversations?.[0]?.id : null) ||
     null;
+  const inboxAvailable = useQuery({
+    queryKey: ['inbox', 'available'],
+    queryFn: () => messagesApi.available(),
+    retry: false,
+    staleTime: 5 * 60_000,
+  });
 
   async function send() {
     const body = text.trim();
@@ -396,7 +403,7 @@ export function MessagePanel({
                     : 'No number'}
             </Text>
           </View>
-          {channel !== 'SMS' ? (
+          {channel !== 'SMS' && inboxAvailable.data === true ? (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Open in Messages"

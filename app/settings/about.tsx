@@ -28,6 +28,7 @@ type InfoRow = {
 };
 
 function apiLabel(url: string) {
+  if (url.includes('zoompropertyapi.salesfastcrm.com')) return 'Zoom Property';
   if (url.includes('thezoomit.com')) return 'Staging / cloud';
   if (/localhost|127\.0\.0\.1|10\.0\.2\.2/i.test(url)) return 'Local';
   return 'Custom';

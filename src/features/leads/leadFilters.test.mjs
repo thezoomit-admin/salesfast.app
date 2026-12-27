@@ -30,7 +30,7 @@ describe('leadFilterParams', () => {
   });
 
   it('joins priorities and sources into one param each', () => {
-    assert.deepEqual(sent({ priorities: ['HIGH', 'LOW'], sourceIds: [3, 8] }), {
+    assert.deepEqual(sent({ priorities: ['HOT', 'COLD'], sourceIds: [3, 8] }), {
       priority: 'HIGH,LOW',
       leadSourceId: '3,8',
     });
@@ -94,7 +94,7 @@ describe('leadFilterCount', () => {
       leadFilterCount({
         ...NO_LEAD_FILTERS,
         sort: 'oldest',
-        priorities: ['HIGH', 'MEDIUM'],
+        priorities: ['HOT', 'WARM'],
         sourceIds: [1],
         followUp: 'today',
         engagement: 'OPENED',
@@ -109,7 +109,7 @@ describe('leadFilterPills', () => {
   const filters = {
     ...NO_LEAD_FILTERS,
     sort: 'activity',
-    priorities: ['HIGH', 'LOW'],
+    priorities: ['HOT', 'COLD'],
     followUp: 'overdue',
     created: 'last30',
     sourceIds: [4, 9],
@@ -126,8 +126,8 @@ describe('leadFilterPills', () => {
       pills.map((p) => p.label),
       [
         'Recently updated',
-        'High priority',
-        'Low priority',
+        'HOT',
+        'COLD',
         'Overdue',
         'Created: Last 30 days',
         'Facebook',
@@ -137,7 +137,7 @@ describe('leadFilterPills', () => {
   });
 
   it('removes only its own pick', () => {
-    assert.deepEqual(pill('priority-HIGH').without.priorities, ['LOW']);
+    assert.deepEqual(pill('priority-HOT').without.priorities, ['COLD']);
     assert.deepEqual(pill('source-4').without.sourceIds, [9]);
     assert.equal(pill('sort').without.sort, 'newest');
     assert.equal(pill('followUp').without.followUp, null);
@@ -153,7 +153,7 @@ describe('PRIORITY_OPTIONS', () => {
   it('runs from High to Low', () => {
     assert.deepEqual(
       PRIORITY_OPTIONS.map((o) => o.key),
-      ['HIGH', 'MEDIUM', 'LOW']
+      ['HOT', 'WARM', 'COLD']
     );
   });
 });

@@ -75,9 +75,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'RECORD_AUDIO',
       'MODIFY_AUDIO_SETTINGS',
     ],
-    // Dev API is http:// — required for device → local backend.
-    // Expo Android typings omit this field on some SDK versions.
-    ...({ usesCleartextTraffic: true } as object),
   },
   web: {
     bundler: 'metro',
@@ -157,6 +154,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     // No GIF/WebP decoders, English-only resources (see plugin).
     './plugins/withAndroidReleaseSize.js',
+    // Release manifest: https only. Debug manifest keeps cleartext for Metro.
+    './plugins/withAndroidNoCleartext.js',
     // APK/AAB → SalesFast-CRM-v{version}.apk (version from app.config.ts)
     './plugins/withSalesFastApkName.js',
     // Play upload key from credentials/android/keystore.properties

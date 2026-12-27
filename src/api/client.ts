@@ -221,7 +221,9 @@ export function getErrorMessage(
     if (data?.message) return data.message;
     if (data?.errorMessages?.length) return data.errorMessages.join(', ');
     if (error.message === 'Network Error') {
-      return `Cannot reach API (${API_BASE_URL}). Check that the backend is running and this phone is on the same Wi‑Fi as the PC.`;
+      return __DEV__
+        ? `Cannot reach API (${API_BASE_URL}). Check that the backend is running and this phone is on the same Wi‑Fi as the PC.`
+        : 'Cannot reach the server. Check your internet connection and try again.';
     }
   }
   if (error instanceof Error && error.message) return error.message;

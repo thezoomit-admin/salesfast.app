@@ -22,7 +22,7 @@ const appDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const credDir = join(appDir, 'credentials', 'android');
 const releaseDir = join(appDir, 'release');
 const versionCodeFile = join(credDir, 'versionCode');
-const PROD_API = 'https://salesfastapi.thezoomit.com/api';
+const PROD_API = 'https://zoompropertyapi.salesfastcrm.com/api';
 /** Windows NDK+CMake break when ANDROID_HOME has spaces (CLANG_~1 drops libc++). */
 const ANDROID_SDK_NOSPACE = 'C:\\AndroidSdk';
 
@@ -120,9 +120,27 @@ mkdirSync(credDir, { recursive: true });
 let versionCode = 7;
 if (process.env.ANDROID_VERSION_CODE && Number(process.env.ANDROID_VERSION_CODE) > 0) {
   versionCode = Number(process.env.ANDROID_VERSION_CODE);
-} else if (existsSync(versionCodeFile)) {
-  const n = Number(readFileSync(versionCodeFile, 'utf8').trim());
-  if (Number.isFinite(n) && n > 0) versionCode = n + 1;
+} else {
+  // Never go backwards: take the highest of the stored counter, earlier
+  // release artifacts, and the default versionCode declared in app.config.ts.
+  let highest = 0;
+  if (existsSync(versionCodeFile)) {
+    const n = Number(readFileSync(versionCodeFile, 'utf8').trim());
+    if (Number.isFinite(n) && n > 0) highest = Math.max(highest, n);
+  }
+  if (existsSync(releaseDir)) {
+    for (const name of readdirSync(releaseDir)) {
+      const m = name.match(/-(\d+)\.(aab|apk)$/);
+      if (m) highest = Math.max(highest, Number(m[1]));
+    }
+  }
+  const configPath = join(appDir, 'app.config.ts');
+  if (existsSync(configPath)) {
+    const cfg = readFileSync(configPath, 'utf8');
+    const m = cfg.match(/versionCode:\s*Number\([^)]*\|\|\s*(\d+)\)/) || cfg.match(/versionCode:\s*(\d+)/);
+    if (m) highest = Math.max(highest, Number(m[1]));
+  }
+  if (highest > 0) versionCode = highest + 1;
 }
 writeFileSync(versionCodeFile, String(versionCode) + '\n');
 console.log(`✔ versionName ${versionName}  versionCode ${versionCode}`);

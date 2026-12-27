@@ -146,6 +146,15 @@ function createdRange(key: LeadCreatedFilter, now: Date): Range {
   }
 }
 
+const PRIORITY_PARAM: Record<string, string> = {
+  HOT: 'HIGH',
+  WARM: 'MEDIUM',
+  COLD: 'LOW',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+};
+
 export type LeadFilterParams = {
   sort?: LeadSort;
   temperature?: string;
@@ -169,7 +178,9 @@ export function leadFilterParams(
   const created = filters.created ? createdRange(filters.created, now) : {};
   return {
     sort: filters.sort === 'newest' ? undefined : filters.sort,
-    temperature: filters.priorities.join(',') || undefined,
+    // The leads list API filters on `priority` (HIGH / MEDIUM / LOW).
+    priority:
+      filters.priorities.map((p) => PRIORITY_PARAM[p] ?? p).join(',') || undefined,
     leadSourceId: filters.sourceIds.join(',') || undefined,
     engagement: filters.engagement ?? undefined,
     followupNone: filters.followUp === 'none' ? true : undefined,

@@ -411,7 +411,14 @@ export function MessagesListScreen() {
       </View>
 
       {list.isLoading || (list.isError && !list.data) ? (
-        <QueryPlaceholder query={list} errorMessage={getErrorMessage(list.error, 'Could not load chats')} />
+        <QueryPlaceholder
+          query={list}
+          errorMessage={
+            (list.error as { response?: { status?: number } } | null)?.response?.status === 404
+              ? 'Messages is not available on this server yet.'
+              : getErrorMessage(list.error, 'Could not load chats')
+          }
+        />
       ) : (
         <FlatList
           data={items}

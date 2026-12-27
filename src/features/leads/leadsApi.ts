@@ -56,7 +56,14 @@ export async function fetchLeads(params: LeadListParams = {}) {
       viewed: params.viewed ?? undefined,
       followupNone: params.followupNone || undefined,
       sort: params.sort,
-      temperature: params.temperature ?? params.priority,
+      priority: (params.priority ?? params.temperature)
+        ?.split(',')
+        .map((v) => {
+          const u = v.trim().toUpperCase();
+          return u === 'HOT' ? 'HIGH' : u === 'WARM' ? 'MEDIUM' : u === 'COLD' ? 'LOW' : u;
+        })
+        .filter(Boolean)
+        .join(',') || undefined,
       leadSourceId: params.leadSourceId,
       engagement: params.engagement,
       dateFrom: params.dateFrom,

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const appDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Profiles that must point at the prod API; everything else must point at dev.
-const PROD_API_HOST = 'salesfastapi.thezoomit.com';
+const PROD_API_HOST = 'zoompropertyapi.salesfastcrm.com';
 const DEV_API_HOST = 'salesfastapi-dev.thezoomit.com';
 const PROD_PROFILES = new Set(['production', 'production-apk']);
 

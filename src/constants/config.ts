@@ -82,8 +82,10 @@ export const API_BASE_URL = resolveApiUrl();
 
 export const APP_NAME = 'Salesfast- CRM';
 export const APP_VERSION = '1.0.2';
-/** Matches android.versionCode / ios.buildNumber in app.config.ts */
-export const APP_BUILD = '9';
+/** The installed binary's android.versionCode / ios.buildNumber. */
+export const APP_BUILD =
+  Constants.nativeBuildVersion ||
+  String(Constants.expoConfig?.android?.versionCode ?? Constants.expoConfig?.ios?.buildNumber ?? '');
 
 /** Dokploy staging API — used by installed APKs. */
 export const STAGING_API_URL = 'https://salesfastapi-dev.thezoomit.com/api';

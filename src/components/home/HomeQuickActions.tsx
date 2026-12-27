@@ -209,7 +209,15 @@ function HomeQuickActionsBase() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { user } = useAuth();
   const showAllLeads = canViewAllLeads(user);
-  const showMessages = canViewInbox(user);
+  const inboxAllowed = canViewInbox(user);
+  const inboxAvailable = useQuery({
+    queryKey: ['inbox', 'available'],
+    queryFn: () => messagesApi.available(),
+    enabled: inboxAllowed,
+    retry: false,
+    staleTime: 5 * 60_000,
+  });
+  const showMessages = inboxAllowed && inboxAvailable.data === true;
   const tiles = useMemo(() => buildTiles(showAllLeads, showMessages), [showAllLeads, showMessages]);
   const mainTiles = tiles.slice(0, COLLAPSED_COUNT);
   const extraTiles = tiles.slice(COLLAPSED_COUNT);

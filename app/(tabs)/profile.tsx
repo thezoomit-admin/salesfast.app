@@ -19,6 +19,8 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { APP_NAME, APP_VERSION } from '@/constants/config';
 import { useAuth } from '@/features/auth/AuthContext';
+import { useQuery } from '@tanstack/react-query';
+import { messagesApi } from '@/features/messages/messagesApi';
 import { canViewInbox } from '@/features/messages/model';
 import type { SavedMobileAccount } from '@/features/auth/savedAccounts';
 import { useCallLeadPromptStatus } from '@/features/call-tracking/callLeadPrompt';
@@ -383,6 +385,16 @@ function ProfileScreen() {
         ? 'Needs access'
         : 'On';
 
+  const inboxAllowed = canViewInbox(user);
+  const inboxAvailable = useQuery({
+    queryKey: ['inbox', 'available'],
+    queryFn: () => messagesApi.available(),
+    enabled: inboxAllowed,
+    retry: false,
+    staleTime: 5 * 60_000,
+  });
+  const showMessages = inboxAllowed && inboxAvailable.data === true;
+
   const sections: MenuSectionData[] = useMemo(
     () => [
       {
@@ -395,7 +407,7 @@ function ProfileScreen() {
             icon: 'notifications-outline',
             href: '/settings/notifications',
           },
-          ...(canViewInbox(user)
+          ...(showMessages
             ? [
                 {
                   key: 'messages',
@@ -512,7 +524,7 @@ function ProfileScreen() {
       },
     ],
     [
-      user,
+      showMessages,
       callSync.label,
       callLeads.available,
       callLeadsLabel,
