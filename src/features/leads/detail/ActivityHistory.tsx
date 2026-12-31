@@ -17,13 +17,13 @@ function look(title: string, type: string): { icon: IonName; color: string; bg: 
   if (t.startsWith('email') || type === 'email') return { icon: 'mail-outline', color: '#2970FF', bg: '#EFF4FF' };
   if (t.startsWith('sms') || type === 'message') return { icon: 'chatbubble-outline', color: '#0E9384', bg: '#E6F7F4' };
   if (t.includes('updated') || type === 'change') return { icon: 'create-outline', color: '#2E90FA', bg: '#EFF4FF' };
-  if (t === 'lead assigned') return { icon: 'people-outline', color: '#7A5AF8', bg: '#F4F3FF' };
+  if (t === 'lead assigned') return { icon: 'people-outline', color: '#028EFF', bg: '#EAF6FF' };
   if (t === 'status changed' || type === 'status') return { icon: 'swap-horizontal', color: '#F79009', bg: '#FFF4E5' };
   if (t.includes('whatsapp')) return { icon: 'logo-whatsapp', color: '#12B76A', bg: '#E8F8EF' };
   if (t.startsWith('call') || type === 'call' || t.includes('number changed') || type === 'contact') {
     return { icon: 'call-outline', color: '#2E90FA', bg: '#EFF4FF' };
   }
-  if (t.startsWith('manager')) return { icon: 'people-outline', color: '#7A5AF8', bg: '#F4F3FF' };
+  if (t.startsWith('manager')) return { icon: 'people-outline', color: '#028EFF', bg: '#EAF6FF' };
   if (/^(group|tag|project)/.test(t)) return { icon: 'pricetag-outline', color: '#667085', bg: '#F2F4F7' };
   return { icon: 'chatbubbles-outline', color: '#12B76A', bg: '#E8F8EF' };
 }

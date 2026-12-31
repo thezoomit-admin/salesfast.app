@@ -5,6 +5,7 @@ import { useTheme } from '@/theme';
 
 const appLogo = require('../../../../assets/images/favicon.png');
 const fullLogo = require('../../../../assets/images/salesfast-logo.png');
+const fullLogoWhite = require('../../../../assets/images/salesfast-logo-white.png');
 
 type Props = {
   /** `wordmark` = full Salesfast CRM logo. `icon` = app mark only. */
@@ -15,13 +16,13 @@ type Props = {
 export function BrandMark({ variant = 'wordmark', size = 56 }: Props) {
   const { resolved } = useTheme();
   const isDark = resolved === 'dark';
-  const styles = useMemo(() => createStyles(isDark), [isDark]);
+  const styles = useMemo(() => createStyles(), []);
 
   if (variant === 'icon') {
     return (
       <Image
         source={appLogo}
-        style={{ width: size, height: size }}
+        style={{ width: size, height: size, borderRadius: size * 0.22 }}
         resizeMode="cover"
       />
     );
@@ -30,7 +31,7 @@ export function BrandMark({ variant = 'wordmark', size = 56 }: Props) {
   return (
     <View style={styles.wordmarkWrap}>
       <Image
-        source={fullLogo}
+        source={isDark ? fullLogoWhite : fullLogo}
         style={styles.fullLogo}
         resizeMode="contain"
         accessibilityLabel="Salesfast"
@@ -39,24 +40,15 @@ export function BrandMark({ variant = 'wordmark', size = 56 }: Props) {
   );
 }
 
-function createStyles(isDark: boolean) {
+function createStyles() {
   return StyleSheet.create({
     wordmarkWrap: {
       alignItems: 'center',
       justifyContent: 'center',
-      // Navy wordmark ink needs a light plate on dark screens.
-      ...(isDark
-        ? {
-            backgroundColor: '#FFFFFF',
-            borderRadius: 14,
-            paddingHorizontal: 16,
-            paddingVertical: 10,
-          }
-        : null),
     },
     fullLogo: {
-      width: 188,
-      height: 52,
+      width: 200,
+      height: 56,
     },
   });
 }

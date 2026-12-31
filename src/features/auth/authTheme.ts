@@ -4,8 +4,8 @@ import { colors } from '@/theme';
  * Auth / splash tokens — layout follows Hisab; colors from shared Salesfast brand.
  */
 export const authColors = {
-  /** Splash — solid black (matches favicon plate). */
-  splash: colors.black,
+  /** Splash — white plate behind the sail mark. */
+  splash: colors.white,
   primary: colors.brand,
   primaryPressed: colors.brandMuted,
   primarySoft: colors.brandSoft,

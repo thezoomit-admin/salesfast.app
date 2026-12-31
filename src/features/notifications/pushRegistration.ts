@@ -64,7 +64,7 @@ export async function ensureNotificationChannel() {
     description: 'Lead assignments, follow-up reminders and CRM updates',
     importance: Notifications.AndroidImportance.MAX,
     vibrationPattern: [0, 250, 250, 250],
-    lightColor: '#3A83F7',
+    lightColor: '#028EFF',
     sound: 'default',
     showBadge: true,
   });

@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 
 import { authColors } from '../authTheme';
 
-const appLogo = require('../../../../assets/images/favicon.png');
+const appLogo = require('../../../../assets/images/salesfast-mark.png');
 
 type Props = {
   /**
@@ -25,7 +25,7 @@ const TEXT_IN_MS = 480;
 const EASE_OUT = Easing.out(Easing.cubic);
 
 /**
- * Brand splash — Hisab solid-bg pattern; Salesfast black matches logo plate.
+ * Brand splash — white plate with the SalesFast sail mark.
  * Opacity / transform only, on the native driver (UI thread).
  */
 export function BrandSplash({
@@ -87,7 +87,7 @@ export function BrandSplash({
 
   return (
     <View style={styles.root}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={styles.center}>
         {showLogo ? (
           <Animated.View style={logoStyle}>
@@ -96,7 +96,7 @@ export function BrandSplash({
         ) : null}
         {mode === 'animated' ? (
           <Animated.View style={[styles.textBlock, textStyle]}>
-            <Text style={styles.name}>Salesfast</Text>
+            <Text style={styles.name}>salesfast</Text>
             <Text style={styles.tagline}>Smarter lead management</Text>
           </Animated.View>
         ) : null}
@@ -108,8 +108,7 @@ export function BrandSplash({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    // Solid black — matches favicon plate (Hisab uses solid brand brown).
-    backgroundColor: '#000000',
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -126,7 +125,7 @@ const styles = StyleSheet.create({
   },
   name: {
     marginTop: 22,
-    color: authColors.white,
+    color: '#00275B',
     fontWeight: '700',
     fontSize: 36,
     lineHeight: 44,
@@ -134,7 +133,7 @@ const styles = StyleSheet.create({
   },
   tagline: {
     marginTop: 8,
-    color: authColors.white,
+    color: '#21303F',
     fontSize: 14,
     lineHeight: 20,
     opacity: 0.95,

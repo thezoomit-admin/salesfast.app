@@ -59,10 +59,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Local builds: scripts/build-android-local.mjs sets ANDROID_VERSION_CODE.
     versionCode: Number(process.env.ANDROID_VERSION_CODE || 12),
     adaptiveIcon: {
-      // Match the blue plate in salesfast-app-logo.png (corners under Android mask).
-      backgroundColor: '#3A83F7',
+      // White plate matches salesfast-app-logo.png (corners under the Android mask).
+      backgroundColor: '#FFFFFF',
       foregroundImage: './assets/images/salesfast-app-logo.png',
-      monochromeImage: './assets/images/favicon.png',
+      monochromeImage: './assets/images/salesfast-mark-white.png',
     },
     predictiveBackGestureEnabled: false,
     ...(googleServicesFile ? { googleServicesFile } : {}),
@@ -103,9 +103,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-splash-screen',
       {
-        image: './assets/images/favicon.png',
+        image: './assets/images/salesfast-mark.png',
         resizeMode: 'contain',
-        backgroundColor: '#000000',
+        backgroundColor: '#FFFFFF',
       },
     ],
     'expo-secure-store',
@@ -121,8 +121,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-notifications',
       {
-        icon: './assets/images/favicon.png',
-        color: '#3A83F7',
+        icon: './assets/images/notification-icon.png',
+        color: '#028EFF',
         defaultChannel: 'default',
       },
     ],

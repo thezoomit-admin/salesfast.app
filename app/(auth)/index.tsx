@@ -47,13 +47,13 @@ export default function WelcomeScreen() {
 
   const gradientColors = isDark
     ? ([
-        'rgba(58, 131, 247, 0.22)',
-        'rgba(58, 131, 247, 0.08)',
+        'rgba(2, 142, 255, 0.22)',
+        'rgba(2, 142, 255, 0.08)',
         'rgba(0, 0, 0, 0.92)',
         colors.background,
       ] as const)
     : ([
-        'rgba(58, 131, 247, 0.14)',
+        'rgba(2, 142, 255, 0.14)',
         'rgba(201, 220, 251, 0.22)',
         'rgba(255, 255, 255, 0.96)',
         '#FFFFFF',

@@ -1,8 +1,8 @@
 /**
  * Salesfast CRM app brand — blue.
  *
- *   Primary  #3A83F7 · pressed #2A6FE0 · soft #C9DCFB
- *   Page wash #F7F7F7 (Hisab surface) · Navy #15202C
+ *   Primary  #028EFF · pressed #004B96 · soft #D6EEFF
+ *   Page wash #F7F7F7 · Navy #00275B
  */
 
 /**
@@ -11,20 +11,20 @@
  * category tags and avatar tones.
  */
 export const blue = {
-  50: '#EDF3FE',
-  100: '#DCE8FD',
-  200: '#C9DCFB',
-  300: '#9DC1FA',
-  400: '#6CA3F9',
-  500: '#3A83F7',
-  600: '#2A6FE0',
-  700: '#1F57B8',
-  800: '#18448F',
-  900: '#112F63',
-  sky: '#0B8FE0',
-  skySoft: '#DFF1FD',
-  indigo: '#4C62F0',
-  indigoSoft: '#E9ECFE',
+  50: '#EAF6FF',
+  100: '#D6EEFF',
+  200: '#B7E0FF',
+  300: '#9FD0FF',
+  400: '#4DB0FF',
+  500: '#028EFF',
+  600: '#004B96',
+  700: '#003A75',
+  800: '#00275B',
+  900: '#001A3D',
+  sky: '#028EFF',
+  skySoft: '#D6EEFF',
+  indigo: '#004B96',
+  indigoSoft: '#EAF6FF',
 } as const;
 
 export type ThemeColors = {

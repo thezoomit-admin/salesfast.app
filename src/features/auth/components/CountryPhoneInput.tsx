@@ -297,8 +297,8 @@ function createStyles(colors: ThemeColors, isDark: boolean) {
     },
     rowSelected: {
       backgroundColor: isDark
-        ? 'rgba(58, 131, 247, 0.14)'
-        : 'rgba(58, 131, 247, 0.06)',
+        ? 'rgba(2, 142, 255, 0.14)'
+        : 'rgba(2, 142, 255, 0.06)',
     },
     rowFlag: {
       fontSize: 22,
