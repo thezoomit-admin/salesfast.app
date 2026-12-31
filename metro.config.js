@@ -47,11 +47,25 @@ config.cacheStores = [];
 // Keep watcher scoped to this app only.
 config.watchFolders = [projectRoot];
 
-// Local Expo module. Hoisted installs can leave node_modules/android-call-log
-// empty or stale; always resolve the live package under modules/.
+// Local Expo module. Hoisted installs copy it into node_modules, and that copy
+// goes stale when modules/ changes after install. extraNodeModules only fills a
+// missing package, so Metro would still bundle the stale copy. Resolve the live
+// package under modules/ first.
+const androidCallLogRoot = path.join(projectRoot, 'modules', 'android-call-log');
+const androidCallLogEntry = path.join(androidCallLogRoot, 'src', 'index.ts');
 config.resolver.extraNodeModules = {
   ...(config.resolver.extraNodeModules || {}),
-  'android-call-log': path.join(projectRoot, 'modules', 'android-call-log'),
+  'android-call-log': androidCallLogRoot,
+};
+const previousResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === 'android-call-log') {
+    return { type: 'sourceFile', filePath: androidCallLogEntry };
+  }
+  if (previousResolveRequest) {
+    return previousResolveRequest(context, moduleName, platform);
+  }
+  return context.resolveRequest(context, moduleName, platform);
 };
 
 config.resolver.blockList = [
