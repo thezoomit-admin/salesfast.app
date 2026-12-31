@@ -4,6 +4,7 @@ import { useTheme } from '@/theme';
 
 export type LeadUi = {
   dark: boolean;
+  /** Legacy accent names. Values come from the shared brand theme. */
   purple: string;
   purpleDeep: string;
   purpleSoft: string;
@@ -33,10 +34,10 @@ export function useLeadUi(): LeadUi {
       dark
         ? {
             dark,
-            purple: '#A78BFA',
-            purpleDeep: '#8B5CF6',
-            purpleSoft: '#2A2140',
-            purpleBorder: '#4C3D73',
+            purple: colors.brand,
+            purpleDeep: colors.brandMuted,
+            purpleSoft: colors.primary50,
+            purpleBorder: colors.brandSoft,
             ink: colors.text,
             canvas: colors.background,
             card: colors.surface,
@@ -55,10 +56,10 @@ export function useLeadUi(): LeadUi {
           }
         : {
             dark,
-            purple: '#8B5CF6',
-            purpleDeep: '#7C3AED',
-            purpleSoft: '#F3EEFF',
-            purpleBorder: '#DDD6FE',
+            purple: colors.brand,
+            purpleDeep: colors.brandMuted,
+            purpleSoft: colors.primary50,
+            purpleBorder: colors.brandSoft,
             ink: '#15202C',
             canvas: '#F5F5F5',
             card: '#FFFFFF',

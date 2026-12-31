@@ -1,5 +1,7 @@
 import { ExpoConfig, ConfigContext } from 'expo/config';
 
+import { blue } from './src/theme/colors';
+
 // app.config runs in Node, but the app tsconfig has no @types/node.
 declare const require: (id: 'fs') => { existsSync: (path: string) => boolean };
 const { existsSync } = require('fs');
@@ -122,7 +124,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-notifications',
       {
         icon: './assets/images/notification-icon.png',
-        color: '#028EFF',
+        color: blue[500],
         defaultChannel: 'default',
       },
     ],

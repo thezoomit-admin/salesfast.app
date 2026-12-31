@@ -1,5 +1,6 @@
 /**
  * Salesfast CRM app brand — blue.
+ * Change the `blue` scale here. Screens read these values through the theme.
  *
  *   Primary  #028EFF · pressed #004B96 · soft #D6EEFF
  *   Page wash #F7F7F7 · Navy #00275B

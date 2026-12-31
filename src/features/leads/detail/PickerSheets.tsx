@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { getErrorMessage } from '@/api/client';
+import { blue } from '@/theme';
 import { FollowupDateTimeField } from '@/components/leads/FollowupDateTimeField';
 import type { LeadDetail } from '@/types/api';
 
@@ -247,7 +248,7 @@ export function LabelsSheet({
     try {
       const created = await leadDetailApi.createLabel(
         kind,
-        { name, color: '#8B5CF6', ...(kind === 'tags' ? { category: 'lead' } : {}) },
+        { name, color: blue[500], ...(kind === 'tags' ? { category: 'lead' } : {}) },
         { accountId }
       );
       await labels.refetch();

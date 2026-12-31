@@ -6,6 +6,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { api } from '@/api/client';
+import { blue } from '@/theme';
 
 /** Must match PUSH_CHANNEL_ID on the backend (utils/pushNotification). */
 export const PUSH_CHANNEL_ID = 'default';
@@ -64,7 +65,7 @@ export async function ensureNotificationChannel() {
     description: 'Lead assignments, follow-up reminders and CRM updates',
     importance: Notifications.AndroidImportance.MAX,
     vibrationPattern: [0, 250, 250, 250],
-    lightColor: '#028EFF',
+    lightColor: blue[500],
     sound: 'default',
     showBadge: true,
   });
