@@ -101,7 +101,7 @@ export async function runCallSync(options?: {
   const directory = await getCallMatchDirectory({ fresh: options?.force });
 
   const payload: CallSyncUploadItem[] = [];
-  for (const { row } of keepLeadCalls(rows, directory.entries)) {
+  for (const { row } of keepLeadCalls(rows, directory.entries, directory.ambiguousKeys)) {
     const deviceCallId = `android:${row.id}:${row.dateMs}:${row.type}`;
     if (!options?.force && confirmedCallIds.has(deviceCallId)) continue;
     payload.push({
@@ -113,7 +113,7 @@ export async function runCallSync(options?: {
     });
   }
   // Same privacy gate: only WhatsApp calls with CRM lead numbers leave the phone.
-  for (const { row } of keepLeadCalls(whatsAppRows, directory.entries)) {
+  for (const { row } of keepLeadCalls(whatsAppRows, directory.entries, directory.ambiguousKeys)) {
     const item = whatsAppUploadItem(row);
     if (!options?.force && confirmedCallIds.has(item.deviceCallId)) continue;
     payload.push(item);

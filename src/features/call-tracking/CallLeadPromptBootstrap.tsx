@@ -35,7 +35,10 @@ async function refreshKnownLeadPhones(force: boolean) {
     return;
   }
   const directory = await getCallMatchDirectory({ fresh: force });
-  await setKnownLeadPhoneKeys(directory.entries.map((e) => e.phoneKey));
+  await setKnownLeadPhoneKeys([
+    ...directory.entries.map((e) => e.phoneKey),
+    ...(directory.ambiguousKeys ?? []),
+  ]);
 }
 
 /**

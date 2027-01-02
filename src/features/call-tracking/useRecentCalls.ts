@@ -42,7 +42,7 @@ async function loadRecentCalls(): Promise<RecentCallsResult> {
     getCallMatchDirectory(),
   ]);
 
-  const calls = keepLeadCalls(rows, directory.entries)
+  const calls = keepLeadCalls(rows, directory.entries, directory.ambiguousKeys)
     .map<RecentCall>(({ row, lead }) => ({
       key: `${row.id}:${row.dateMs}`,
       phone: row.number,

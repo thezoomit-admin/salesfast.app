@@ -47,4 +47,20 @@ describe('keepLeadCalls', () => {
   it('keeps nothing when there are no lead numbers to match', () => {
     assert.deepEqual(keepLeadCalls([call('01712345678')], []), []);
   });
+
+  it('does not upload a call whose number is ambiguous across leads', () => {
+    const rows = [call('01712345678')];
+    assert.deepEqual(
+      keepLeadCalls(rows, leads, ['1712345678']),
+      []
+    );
+  });
+
+  it('does not upload when two directory rows claim the same key for different leads', () => {
+    const collided = [
+      { phoneKey: '1712345678', leadId: 1, leadName: 'A' },
+      { phoneKey: '1712345678', leadId: 9, leadName: 'B' },
+    ];
+    assert.deepEqual(keepLeadCalls([call('01712345678')], collided), []);
+  });
 });

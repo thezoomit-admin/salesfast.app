@@ -8,13 +8,30 @@ import { phoneMatchKey } from '@/features/call-tracking/phoneMatch';
  */
 export function keepLeadCalls<
   Row extends { number: string },
-  Lead extends { phoneKey: string },
->(rows: readonly Row[], leads: readonly Lead[]) {
-  const leadByKey = new Map(leads.map((lead) => [lead.phoneKey, lead]));
+  Lead extends { phoneKey: string; leadId?: number },
+>(
+  rows: readonly Row[],
+  leads: readonly Lead[],
+  ambiguousKeys: readonly string[] = []
+) {
+  const blocked = new Set(ambiguousKeys);
+  const leadByKey = new Map<string, Lead>();
+  const collided = new Set<string>();
+  for (const lead of leads) {
+    const prev = leadByKey.get(lead.phoneKey);
+    if (!prev) {
+      leadByKey.set(lead.phoneKey, lead);
+      continue;
+    }
+    if (prev.leadId != null && lead.leadId != null && prev.leadId !== lead.leadId) {
+      collided.add(lead.phoneKey);
+    }
+  }
   const matched: { row: Row; lead: Lead }[] = [];
   for (const row of rows) {
     const key = phoneMatchKey(row.number);
-    const lead = key ? leadByKey.get(key) : undefined;
+    if (!key || blocked.has(key) || collided.has(key)) continue;
+    const lead = leadByKey.get(key);
     if (lead) matched.push({ row, lead });
   }
   return matched;
