@@ -12,6 +12,7 @@ import { messagesApi } from '@/features/messages/messagesApi';
 import { formatPhoneDisplay, openWhatsApp } from '@/utils/phone';
 
 import { leadDetailApi, newKey, type LeadChatRow, type LeadEmailRow } from './api';
+import { leadMessageSendFeedback } from './messageSendFeedback';
 import { fmtShort } from './model';
 import { useLeadUi } from './theme';
 import { absoluteUrl, Btn, Card, Empty, Field, MenuRow, Pill, Sheet, Tag } from './ui';
@@ -321,7 +322,7 @@ export function MessagePanel({
     if (!body || busy || !canEdit) return;
     setBusy(true);
     try {
-      await leadDetailApi.sendMessage(
+      const row = await leadDetailApi.sendMessage(
         leadId,
         { channel, text: body, ...(reply ? { replyTo: reply.id } : {}) },
         newKey(),
@@ -330,7 +331,12 @@ export function MessagePanel({
       setText('');
       setReply(null);
       await qc.invalidateQueries({ queryKey: ['lead-messages', leadId, channel] });
-      onToast(channel === 'SMS' ? 'SMS sent' : 'Message sent');
+      const feedback = leadMessageSendFeedback(channel, row);
+      if (!feedback.ok) {
+        onError(feedback.error);
+        return;
+      }
+      onToast(feedback.toast);
     } catch (e) {
       onError(getErrorMessage(e, 'Could not send the message'));
     } finally {
@@ -357,7 +363,7 @@ export function MessagePanel({
     }
     setBusy(true);
     try {
-      await leadDetailApi.sendWhatsAppMedia(
+      const row = await leadDetailApi.sendWhatsAppMedia(
         leadId,
         file,
         text.trim(),
@@ -365,7 +371,12 @@ export function MessagePanel({
       );
       setText('');
       await qc.invalidateQueries({ queryKey: ['lead-messages', leadId, channel] });
-      onToast('File sent');
+      const feedback = leadMessageSendFeedback('WHATSAPP', row, 'file');
+      if (!feedback.ok) {
+        onError(feedback.error);
+        return;
+      }
+      onToast(feedback.toast);
     } catch (e) {
       onError(getErrorMessage(e, 'Could not send the file'));
     } finally {

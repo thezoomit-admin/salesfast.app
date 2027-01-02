@@ -27,6 +27,7 @@ import { absoluteUrl, Avatar, Btn, Field, MenuRow, Sheet } from '@/features/lead
 import { formatPhoneDisplay, openWhatsApp } from '@/utils/phone';
 
 import { ImageViewer, pickFromLibrary, VoicePlayer, type PickedFile } from './ChatMedia';
+import { inboxMessageSendFeedback, inboxSendResultOf } from './inboxMessageSendFeedback';
 import { messagesApi } from './messagesApi';
 import {
   canQuote,
@@ -305,11 +306,31 @@ export function ChatThreadScreen() {
     }
   }
 
+  async function runSend(
+    work: () => Promise<unknown>,
+    fallback: string,
+    kind: 'message' | 'file' | 'template' = 'message'
+  ) {
+    setError('');
+    try {
+      const row = inboxSendResultOf(await work());
+      await refresh();
+      const feedback = inboxMessageSendFeedback(row, kind);
+      if (feedback.ok) return true;
+      setError(feedback.error);
+      return false;
+    } catch (e) {
+      await refresh();
+      setError(getErrorMessage(e, fallback));
+      return false;
+    }
+  }
+
   async function send() {
     const body = text.trim();
     if (!body || busy || !canSend) return;
     setBusy(true);
-    const ok = await run(() => messagesApi.send(chatId, body, replyTo?.id), 'Could not send the message');
+    const ok = await runSend(() => messagesApi.send(chatId, body, replyTo?.id), 'Could not send the message');
     if (ok) {
       setText('');
       setReplyTo(null);
@@ -320,7 +341,11 @@ export function ChatThreadScreen() {
   async function sendPicked(file: PickedFile) {
     setOverlay(null);
     setBusy(true);
-    const ok = await run(() => messagesApi.sendMedia(chatId, file, text.trim(), replyTo?.id), 'Could not send the file');
+    const ok = await runSend(
+      () => messagesApi.sendMedia(chatId, file, text.trim(), replyTo?.id),
+      'Could not send the file',
+      'file'
+    );
     if (ok) {
       setText('');
       setReplyTo(null);
@@ -534,7 +559,12 @@ export function ChatThreadScreen() {
               <Bubble
                 message={item.message}
                 contactName={name}
-                onRetry={() => void act(`/inbox/messages/${item.message.id}/retry`)}
+                onRetry={() =>
+                  void runSend(
+                    () => messagesApi.action(`/inbox/messages/${item.message.id}/retry`),
+                    'Could not retry this message'
+                  )
+                }
                 onLongPress={() => openMessage(item.message)}
                 onOpenImage={setViewer}
               />
@@ -856,7 +886,15 @@ export function ChatThreadScreen() {
               onPress={() => {
                 if (!template) return;
                 setBusy(true);
-                void act(`/inbox/conversations/${chatId}/template`, { templateId: template.id, variables: vars }).then((ok) => {
+                void runSend(
+                  () =>
+                    messagesApi.action(`/inbox/conversations/${chatId}/template`, {
+                      templateId: template.id,
+                      variables: vars,
+                    }),
+                  'Could not send the template',
+                  'template'
+                ).then((ok) => {
                   setBusy(false);
                   if (ok) setOverlay(null);
                 });
@@ -918,7 +956,12 @@ export function ChatThreadScreen() {
                 key={m.id}
                 message={m}
                 contactName={name}
-                onRetry={() => void act(`/inbox/messages/${m.id}/retry`)}
+                onRetry={() =>
+                  void runSend(
+                    () => messagesApi.action(`/inbox/messages/${m.id}/retry`),
+                    'Could not retry this message'
+                  )
+                }
                 onLongPress={() => openMessage(m)}
                 onOpenImage={setViewer}
               />
